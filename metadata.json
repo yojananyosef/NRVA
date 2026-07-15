@@ -1,0 +1,20 @@
+{
+  "name": "Nueva Reina-Valera Académica",
+  "abbreviation": "NRVA",
+  "version": "0.1.0-alpha",
+  "status": "In Progress (Phase 1: Base Dataset)",
+  "author": "Johan Gutierrez",
+  "language": "es",
+  "base_translation": "Reina-Valera 1909 (Public Domain)",
+  "critical_sources": {
+    "old_testament": "Westminster Leningrad Codex (WLC)",
+    "new_testament": "SBL Greek New Testament (SBLGNT)"
+  },
+  "created_at": "2026-07-15",
+  "license": "Public Domain / Open Access",
+  "stats": {
+    "books": 66,
+    "chapters": 1189,
+    "verses": 31084
+  }
+}
