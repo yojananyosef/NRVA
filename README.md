@@ -1,22 +1,26 @@
 # Nueva Reina-Valera Académica (NRVA) 📖🎓
 
-[![Author](https://img.shields.io/badge/Author-Johan%20Gutierrez-blue.svg)](#autoría)
-[![Version](https://img.shields.io/badge/version-0.1.0--alpha-orange.svg)](./metadata.json)
+[![Author](https://img.shields.io/badge/Author-Johan%20Guti%C3%A9rrez-blue.svg)](#autor%C3%ADa-y-cr%C3%A9ditos)
+[![Version](https://img.shields.io/badge/version-0.2.0--beta-orange.svg)](./metadata.json)
 [![License](https://img.shields.io/badge/license-Public%20Domain-green.svg)](#licencia)
 
 > **Precisión crítica y rigor académico con la cadencia y majestuosidad clásica del texto en español.**
 
-La **Nueva Reina-Valera Académica (NRVA)** es un proyecto de revisión y actualización textual de la Biblia en español ideado y dirigido por **Johan Gutierrez**. Toma como esqueleto lingüístico la versión clásica **Reina-Valera 1909 (RV1909)** —perteneciente al dominio público— y la somete a una corrección quirúrgica frente a los textos manuscritos críticos más respetados de la erudición bíblica moderna:
+La **Nueva Reina-Valera Académica (NRVA)** es un proyecto de revisión y actualización textual de la Biblia en español ideado y dirigido por **Johan Gutiérrez**. Toma como esqueleto lingüístico la versión clásica **Reina-Valera 1909 (RV1909)** —perteneciente al dominio público— y la somete a una corrección quirúrgica frente a los textos manuscritos críticos más respetados de la erudición bíblica moderna:
 
 - **Antiguo Testamento**: *Westminster Leningrad Codex (WLC)* (Texto Masorético hebreo).
 - **Nuevo Testamento**: *SBL Greek New Testament (SBLGNT)* (Texto Crítico griego).
 
 ---
 
-## 📌 Versión Actual: `v0.1.0-alpha`
-Esta versión representa la **Fase 1 completada**: la ingesta y estructuración del texto base de la RV1909 en un esquema JSON limpio, sin anotaciones técnicas ni códigos Strong arcaicos, optimizado para Git.
+## 📌 Versión Actual: `v0.2.0-beta`
+Esta versión representa la **Fase 2 completada (Modernización Lingüística Automatizada)**:
+- **17,362 versículos actualizados** (55.86% del texto total) mediante sustitución programática con límites de palabra (`regex \b`).
+- Adaptación ortográfica según la **normativa RAE 2010** (descontinuación de tildes obsoletas en monosílabos como `fue`, `dio`, `vio`, `creó`, `fio` y preposiciones `a`, `e`).
+- Transición pronominal masiva (`vosotros` → `ustedes`, `vuestro` → `su/sus`).
+- Corrección léxica de falsos amigos (`crió` → `creó`, `haz` → `faz`, `mas` → `pero`, `empero` → `sin embargo`).
 
-Consulta los metadatos completos del proyecto en [`metadata.json`](./metadata.json).
+Consulta los metadatos completos y métricas del proyecto en [`metadata.json`](./metadata.json).
 
 ---
 
@@ -28,7 +32,7 @@ Consulta los metadatos completos del proyecto en [`metadata.json`](./metadata.js
 
 ---
 
-## 🛠️ Estructura del Dataset (`NVRA.json`)
+## 🛠️ Estructura del Dataset (`NRVA.json`)
 
 El archivo base `NRVA.json` ha sido estructurado y formateado explícitamente para **control de versiones (Git)**. Cada versículo se ubica en su propia estructura jerárquica con sangría estandarizada (`indent=2`) para garantizar que las correcciones futuras generen `diffs` quirúrgicos y limpios.
 
@@ -45,11 +49,11 @@ El archivo base `NRVA.json` ha sido estructurado y formateado explícitamente pa
         "verses": [
           {
             "verse": 1,
-            "text": "EN el principio crió Dios los cielos y la tierra."
+            "text": "EN el principio creó Dios los cielos y la tierra."
           },
           {
             "verse": 2,
-            "text": "Y la tierra estaba desordenada y vacía..."
+            "text": "Y la tierra estaba desordenada y vacía, y las tinieblas estaban sobre la faz del abismo..."
           }
         ]
       }
@@ -65,9 +69,10 @@ El archivo base `NRVA.json` ha sido estructurado y formateado explícitamente pa
 - [x] **Fase 1 (`v0.1.0-alpha`): Ingesta y Limpieza Estructural de Datos Base**
   - Conversión del estándar USFX XML a JSON limpio.
   - Eliminación de etiquetas técnicas, números Strong antiguos y desajustes de versificación vacíos.
-- [ ] **Fase 2 (`v0.2.0-beta`): Modernización Lingüística Automatizada**
-  - Sustitución programática de conjugaciones en desuso ("vosotros" → "ustedes", "sois" → "son", "hiciereis" → "hagan").
-  - Reemplazo de vocabulario obsoleto o arcaico respetando el flujo literario.
+- [x] **Fase 2 (`v0.2.0-beta`): Modernización Lingüística Automatizada**
+  - Sustitución programática de conjugaciones en desuso ("vosotros" → "ustedes", "vuestro" → "su/sus").
+  - Adaptación a la normativa ortográfica RAE 2010 y reemplazo de vocabulario obsoleto respetando el flujo literario.
+  - Generación de scripts de auditoría e historial de cambios (`log_modernization.json`).
 - [ ] **Fase 3 (`v1.0.0-rc` / `v1.0.0`): Revisión Quirúrgica Textual y Teológica (Manual)**
   - Cotejo detallado de ~300 pasajes clave frente al WLC (Hebreo) y SBLGNT (Griego).
   - Normalización de notas críticas y aparato textual explicativo.
@@ -78,7 +83,7 @@ El archivo base `NRVA.json` ha sido estructurado y formateado explícitamente pa
 
 ## 👨‍💻 Autoría y Créditos
 
-- **Dirección y Edición Principal**: Johan Gutierrez
+- **Dirección y Edición Principal**: Johan Gutiérrez
 - **Texto Base**: Reina-Valera 1909 (Dominio Público)
 - **Fuentes Críticas**: SBL Greek New Testament (SBLGNT) & Westminster Leningrad Codex (WLC)
 
@@ -87,4 +92,4 @@ El archivo base `NRVA.json` ha sido estructurado y formateado explícitamente pa
 ## 📄 Licencia
 
 - **Texto Base (RV1909)**: Dominio Público.
-- **Formato, Modificaciones y Scripts**: Licencia ABIERTA / MIT.
+- **Formato y Modificaciones**: Licencia ABIERTA / MIT.

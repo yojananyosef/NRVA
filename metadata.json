@@ -1,9 +1,9 @@
 {
   "name": "Nueva Reina-Valera Académica",
   "abbreviation": "NRVA",
-  "version": "0.1.0-alpha",
-  "status": "In Progress (Phase 1: Base Dataset)",
-  "author": "Johan Gutierrez",
+  "version": "0.2.0-beta",
+  "status": "In Progress (Phase 2 Completed: Automated Linguistic Modernization)",
+  "author": "Johan Gutiérrez",
   "language": "es",
   "base_translation": "Reina-Valera 1909 (Public Domain)",
   "critical_sources": {
@@ -11,10 +11,13 @@
     "new_testament": "SBL Greek New Testament (SBLGNT)"
   },
   "created_at": "2026-07-15",
+  "updated_at": "2026-08-03",
   "license": "Public Domain / Open Access",
   "stats": {
     "books": 66,
     "chapters": 1189,
-    "verses": 31084
+    "verses": 31084,
+    "verses_modified_phase2": 17362,
+    "replacements_applied_phase2": 30315
   }
 }
