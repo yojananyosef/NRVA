@@ -11,8 +11,13 @@
     "new_testament": "SBL Greek New Testament (SBLGNT)"
   },
   "created_at": "2026-07-15",
-  "updated_at": "2026-08-03",
+  "updated_at": "2026-08-04",
   "license": "Public Domain / Open Access",
+  "formats": {
+    "monolithic": "NRVA.json",
+    "split_books_dir": "books/*.json",
+    "verse_notes_support": true
+  },
   "stats": {
     "books": 66,
     "chapters": 1189,
@@ -21,3 +26,4 @@
     "replacements_applied_phase2": 30315
   }
 }
+

@@ -32,11 +32,16 @@ Consulta los metadatos completos y métricas del proyecto en [`metadata.json`](.
 
 ---
 
-## 🛠️ Estructura del Dataset (`NRVA.json`)
+## 🛠️ Estructura del Dataset y Distribución
 
-El archivo base `NRVA.json` ha sido estructurado y formateado explícitamente para **control de versiones (Git)**. Cada versículo se ubica en su propia estructura jerárquica con sangría estandarizada (`indent=2`) para garantizar que las correcciones futuras generen `diffs` quirúrgicos y limpios.
+El proyecto ofrece **dos formatos de distribución** para optimizar tanto la colaboración en Git como el consumo liviano en aplicaciones web/móviles:
 
-### Esquema JSON
+1. **`NRVA.json` (Corpus Monolítico)**: Dataset completo formateado con sangría estandarizada (`indent=2`) ideal para control de versiones en Git y análisis globales.
+2. **`books/*.json` (66 Libros Individuales)**: Directorio con 66 archivos independientes (`books/GEN.json`, `books/2JN.json`, etc.) diseñados para cargas estáticas livianas en clientes web/móviles sin transferir el corpus completo.
+
+### Esquema JSON (con Soporte Opcional para Notas)
+
+Cada versículo contiene su número y texto. El campo `"notas"` es **opcional** y solo se incluye cuando el versículo posee anotaciones del aparato crítico (WLC / SBLGNT) o notas teológicas, manteniendo el tamaño de los archivos al mínimo:
 
 ```json
 [
@@ -60,6 +65,21 @@ El archivo base `NRVA.json` ha sido estructurado y formateado explícitamente pa
     ]
   }
 ]
+```
+
+### 🔄 Herramienta de Sincronización (`scripts/sync_books.py`)
+
+Para garantizar que ambas distribuciones permanezcan siempre perfectamente sincronizadas:
+
+```bash
+# Dividir NRVA.json en los 66 archivos de books/ y asegurar el campo 'notas'
+python3 scripts/sync_books.py split
+
+# Reconstruir NRVA.json a partir de las modificaciones en books/
+python3 scripts/sync_books.py merge
+
+# Validar integridad estructural y recuento de 31,084 versículos
+python3 scripts/sync_books.py validate
 ```
 
 ---
